@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Full Court | Element Checker</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark site-nav"><div class="container">
+    <a class="navbar-brand fw-bold" href="index.html">FULL COURT <span>•</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="mainNav"><div class="navbar-nav ms-auto">
+      <a class="nav-link" href="index.html">Home</a><a class="nav-link active" href="element-checker.html">Element Checker</a><a class="nav-link" href="club-members.html">Club Members</a><a class="nav-link" href="creator.html">Meet the Creator</a>
+    </div></div>
+  </div></nav>
+
+  <main class="container py-5">
+    <div class="page-banner"><p class="eyebrow">SKILLS TEST</p><h1>ELEMENT <span>SCOUT</span></h1><p>Search the periodic table like a scout searching for the next great player.</p></div>
+    <section class="content-card lookup-card mx-auto">
+      <div class="lookup-top"><span class="stat-label">NON-METAL DATABASE</span><span class="jersey-number">#02</span></div>
+      <label for="element_symbol" class="form-label">ENTER ELEMENT SYMBOL</label>
+      <div class="input-group">
+        <input id="element_symbol" class="form-control custom-input" placeholder="Example: O, C, N">
+        <button class="btn btn-orange" py-click="find_element">SEARCH</button>
+      </div>
+      <div id="element_result" class="element-result mt-4" aria-live="polite">Your element information will appear here.</div>
+      <p class="hint mt-3 mb-0">Try: H, C, N, O, P, S, Se, F, Cl, or Br.</p>
+    </section>
+    <div class="back-link"><a href="index.html">← Back to Home</a></div>
+  </main>
+  <footer class="site-footer"><div class="container"><span>FULL COURT • ICT 10 PROJECT</span><span>SCOUT THE ELEMENTS</span></div></footer>
+
+  <script type="py">
+from pyscript import document
+
+# Dictionary containing non-metal element information
+elements = {
+    "H": {"name": "Hydrogen", "number": 1, "mass": 1.008},
+    "C": {"name": "Carbon", "number": 6, "mass": 12.011},
+    "N": {"name": "Nitrogen", "number": 7, "mass": 14.007},
+    "O": {"name": "Oxygen", "number": 8, "mass": 15.999},
+    "P": {"name": "Phosphorus", "number": 15, "mass": 30.974},
+    "S": {"name": "Sulfur", "number": 16, "mass": 32.06},
+    "Se": {"name": "Selenium", "number": 34, "mass": 78.971},
+    "F": {"name": "Fluorine", "number": 9, "mass": 18.998},
+    "Cl": {"name": "Chlorine", "number": 17, "mass": 35.45},
+    "Br": {"name": "Bromine", "number": 35, "mass": 79.904}
+}
+
+def find_element(event):
+    # Read the symbol and standardize its capitalization
+    symbol = document.getElementById("element_symbol").value.strip().capitalize()
+    element = elements.get(symbol)
+
+    # Display the element details or a not-found message
+    if element:
+        result_html = f"""
+        <div class="element-symbol">{symbol}</div>
+        <div><span class="stat-label">ELEMENT NAME</span><h3>{element['name']}</h3></div>
+        <div class="element-stats">
+          <div><span class="stat-label">ATOMIC NUMBER</span><b>{element['number']}</b></div>
+          <div><span class="stat-label">ATOMIC MASS</span><b>{element['mass']}</b></div>
+        </div>
+        """
+    else:
+        result_html = f"<div class='not-found'>No non-metal element found for '{symbol}'. Please try another symbol.</div>"
+
+    document.getElementById("element_result").innerHTML = result_html
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
